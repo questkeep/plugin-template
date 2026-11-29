@@ -44,10 +44,13 @@ jobs:
       # for stores.
       - uses: jdx/mise-action@v5
         with:
-          install_args: ${{ contains(matrix.kinds, 'store') && 'node rust' || 'node' }}
+          install_args: ${{ contains(matrix.kinds, 'store') && 'node pnpm rust' || 'node pnpm' }}
+
+      # The init tests read the generated changeset with @questkeep/changeset.
+      - run: pnpm install --frozen-lockfile
 
       - name: Template's own script tests (including init)
-        run: node --test scripts/release/*.test.mjs scripts/*.test.mjs
+        run: node --test scripts/*.test.mjs
 
       - uses: Swatinem/rust-cache@v2
         if: contains(matrix.kinds, 'store')

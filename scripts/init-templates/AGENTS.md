@@ -47,8 +47,8 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
   `themes` entry in `plugin.json` has its parameters and preview swatches.
 <!-- @end -->
 - `registry/meta.json` and `registry/min-app`: the registry listing and the lowest Questkeep
-  version that runs the plugin. `scripts/`: `pack.mjs`, `manifest.mjs`, `zip.mjs`, `release/`
-  (registry entry, registry pull request description). `registry/permissions.md` (optional): why
+  version that runs the plugin. `scripts/`: `pack.mjs`, `manifest.mjs`, `zip.mjs`; the release itself is
+  questkeep/workflows' `plugin-release.yml` (with its scripts). `registry/permissions.md` (optional): why
   the plugin needs its permissions, for the registry pull request. `docs/RELEASING.md` describes
   the release.
 

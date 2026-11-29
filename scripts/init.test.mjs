@@ -238,10 +238,6 @@ for (const kinds of COMBINATIONS) {
         "scripts/manifest.mjs",
         "scripts/zip.mjs",
         "scripts/pack.test.mjs",
-        "scripts/release/lib.mjs",
-        "scripts/release/registry-entry.mjs",
-        "scripts/release/registry-pr-body.mjs",
-        "scripts/release/retry.sh",
       ]) {
         assert.ok(present(f), `${f} should exist`);
       }
@@ -317,8 +313,7 @@ for (const kinds of COMBINATIONS) {
       assert.equal(mise.includes("wasm32-wasip2"), has("store"), "mise: wasm target");
       assert.equal(ci.includes("cargo clippy"), has("store"));
       assert.equal(ci.includes("node --check main.js"), has("extension"));
-      assert.equal(release.includes("git add Cargo.toml Cargo.lock"), has("store"));
-      assert.ok(release.includes("git add .changeset plugin.json"));
+      assert.ok(release.includes("uses: questkeep/workflows/.github/workflows/plugin-release.yml@main"));
       assert.ok(ci.includes("node scripts/pack.mjs"));
 
       // Cargo files: the package carries the id, the lock stays sorted for cargo.
