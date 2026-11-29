@@ -36,9 +36,9 @@ use questkeep_plugin_sdk::{Provider, ProviderError, export_provider, log};
 use games::{CatalogEntry, mount_path, parent_dir, parse_catalog};
 
 /// The provider's id. It must be the plugin's id (`plugin.json`) or start with it and a dash.
-/// `npm run init` sets it.
+/// `pnpm run init` sets it.
 const ID: &str = "my-plugin";
-/// The store's name in Questkeep. `npm run init` sets it.
+/// The store's name in Questkeep. `pnpm run init` sets it.
 const NAME: &str = "My Plugin";
 /// `plugin.json` mounts the user's games folder here (`permissions.folders[0].as`).
 const GAMES_MOUNT: &str = "/games";

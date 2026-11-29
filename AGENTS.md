@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Guide for humans and coding agents working on the **Questkeep plugin template** itself (this file
-is replaced by the generated plugin's own `AGENTS.md` when someone runs `npm run init`).
+is replaced by the generated plugin's own `AGENTS.md` when someone runs `pnpm run init`).
 
 ## What this repository is
 
@@ -13,10 +13,10 @@ of the kinds the user picks. Nothing here is ever published as a plugin.
 
 | Task | Command |
 |---|---|
-| All script tests (release tooling, zip, manifest rules, **init**) | `npm test` |
+| All script tests (release tooling, zip, manifest rules, **init**) | `pnpm test` |
 | Try init without changing anything | `node scripts/init.mjs demo-plugin "Demo Plugin" --kinds store,theme --yes --dry-run` |
 | Store checks | `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` |
-| Build the sample store | `npm run build` (needs the `wasm32-wasip2` target, set up by `mise install`) |
+| Build the sample store | `pnpm build` (needs the `wasm32-wasip2` target, set up by `mise install`) |
 | Pack the placeholder plugin | `node scripts/pack.mjs` |
 
 Never run init in this working copy (it deletes init): copy the folder first, or run the tests, which
@@ -47,7 +47,7 @@ combinations on CI and then the generated plugin's checks.
   change**; the workflow fails when a pinned tool is missing from it. Generated plugins keep the workflow; its list names Rust even for non-store plugins
   (a listed tool that `mise.toml` does not pin is skipped).
 - When you change a template file, check that init still works for all seven combinations
-  (`npm test` covers the file sets and manifests; for Rust changes also build a generated store).
+  (`pnpm test` covers the file sets and manifests; for Rust changes also build a generated store).
 - The manifest checker `scripts/manifest.mjs` mirrors the host's rules (`crates/questkeep-plugins/src/manifest.rs`
   and two UI files, listed at its top). Update both lists together when the host changes.
 - New `permissions` fields (`filesystem`, `registry`, `launcher`, `login`, `folders`) need Questkeep 0.7.0.
@@ -57,4 +57,6 @@ combinations on CI and then the generated plugin's checks.
   matching minimum app version. Bump them together, regenerate `Cargo.lock` and run the checks.
 - The release tooling is generic: it reads the plugin id and name from `plugin.json`. Do not
   hard-code a plugin id in a workflow or script.
-- No dependencies in `package.json` (Node built-ins only). Conventional Commits.
+- The only dependency is `@questkeep/changeset` (the changeset command, shared with Questkeep and
+  the other plugins; change it in https://github.com/questkeep/changeset). Scripts here use Node
+  built-ins only. Conventional Commits.

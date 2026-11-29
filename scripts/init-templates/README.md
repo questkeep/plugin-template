@@ -45,15 +45,15 @@ The store also needs [Rust](https://rustup.rs) and `rustup target add wasm32-was
 <!-- @end -->
 
 <!-- @kind:store -->
-- `npm run build` writes `provider.wasm` next to `plugin.json`.
+- `pnpm build` writes `provider.wasm` next to `plugin.json`.
 <!-- @end -->
 - In Questkeep: Settings, Plugins, **Install from folder…**, choose this folder, and turn on
   **Reload on change** in the plugin's row. Saving a change reloads the plugin without restarting.
 <!-- @kind:store -->
-- For the store, build again after each change (`npm run build`): Questkeep reloads when the folder
+- For the store, build again after each change (`pnpm build`): Questkeep reloads when the folder
   changes.
 <!-- @end -->
-- `npm test` runs the checks of the release tooling and the manifest rules.
+- `pnpm test` runs the checks of the release tooling and the manifest rules.
   `node scripts/pack.mjs` writes `dist/<id>-<version>.zip`, exactly what a release contains.
 <!-- @kind:store -->
 - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` check the Rust code.
@@ -63,7 +63,7 @@ More in [`AGENTS.md`](AGENTS.md).
 
 ## Changes and releases
 
-Every user-visible change adds a changeset (`npm run changeset -- add minor "What changed."`).
+Every user-visible change adds a changeset (`pnpm changeset add minor "What changed."`).
 **Actions, Release** turns the pending ones into a version, the zip and a GitHub release.
 See [`docs/RELEASING.md`](docs/RELEASING.md), which also covers listing the plugin in the
 [registry](https://github.com/questkeep/plugins).

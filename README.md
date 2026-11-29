@@ -15,13 +15,13 @@ One plugin can be any combination of the three.
 ## Getting started
 
 1. Click **Use this template** on GitHub (**Create a new repository**), then clone it.
-2. Set up the toolchain with [mise](https://mise.jdx.dev) (Node 26, and for a store Rust with
-   `wasm32-wasip2`): see [Setting up the toolchain](#setting-up-the-toolchain) at the end.
+2. Set up the toolchain with [mise](https://mise.jdx.dev) (Node 26 and pnpm, and for a store
+   Rust with `wasm32-wasip2`): see [Setting up the toolchain](#setting-up-the-toolchain) at the end.
 3. Run init in the clone:
 
    ```sh
    node scripts/init.mjs my-cool-plugin "My Cool Plugin" --kinds store,extension
-   # or: npm run init -- my-cool-plugin "My Cool Plugin" --kinds store,extension
+   # or: pnpm run init my-cool-plugin "My Cool Plugin" --kinds store,extension
    ```
 
    Leave arguments out and it asks for them. Add `--yes` to take defaults without asking, and
@@ -68,11 +68,11 @@ nothing outside the repository folder.
 
 ## Develop and try it in Questkeep
 
-1. For a store: `npm run build` (writes `provider.wasm` next to `plugin.json`).
+1. For a store: `pnpm build` (writes `provider.wasm` next to `plugin.json`).
 2. In Questkeep: **Settings > Plugins > Install from folder…** and choose your repository folder.
 3. Turn on **Reload on change** in the plugin's row. Edit, save (for a store: build again), and
    Questkeep reloads the plugin without restarting. Extension and theme changes need no build.
-4. Anything wrong with `plugin.json` is reported by `npm test` and `node scripts/pack.mjs` with the
+4. Anything wrong with `plugin.json` is reported by `pnpm test` and `node scripts/pack.mjs` with the
    host's own messages.
 
 On Windows run cargo from PowerShell or cmd, not Git Bash. `build.ps1` is the PowerShell version of
@@ -81,7 +81,7 @@ On Windows run cargo from PowerShell or cmd, not Git Bash. `build.ps1` is the Po
 ## Test, check and pack
 
 ```sh
-npm test                    # release tooling, zip, manifest rules
+pnpm test                   # release tooling, zip, manifest rules
 cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test   # store
 node scripts/pack.mjs       # checks plugin.json like the host, writes dist/<id>-<version>.zip
 ```
@@ -99,8 +99,8 @@ code without a changeset get a warning, never a failure.
 Every user-visible pull request adds a **changeset**, a small markdown file:
 
 ```sh
-npm run changeset -- add minor "Added a title bar button."
-npm run changeset -- status
+pnpm changeset add minor "Added a title bar button."
+pnpm changeset status
 ```
 
 **Actions > Release > Run workflow** turns the pending changesets into the next version, builds the zip,
@@ -175,7 +175,8 @@ MIT, see [`LICENSE`](LICENSE). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICE
    Then [activate mise in your shell](https://mise.jdx.dev/getting-started.html#activate-mise) and
    open a new terminal.
 
-2. **Run `mise install`** in the repository folder.
+2. **Run `mise install`** in the repository folder, then `pnpm install` (the release tooling,
+   [@questkeep/changeset](https://github.com/questkeep/changeset)).
 
 3. **Windows only, for a store: install the Visual Studio Build Tools** with the C++ workload (needed
    to compile Rust code; mise cannot install it). In an administrator terminal:

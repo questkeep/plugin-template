@@ -228,7 +228,7 @@ for (const kinds of COMBINATIONS) {
         ".gitignore",
         ".editorconfig",
         ".changeset/README.md",
-        ".changeset/first-release.md",
+        ".changeset/config.json",
         ".github/workflows/ci.yml",
         ".github/workflows/release.yml",
         "docs/RELEASING.md",
@@ -238,7 +238,6 @@ for (const kinds of COMBINATIONS) {
         "scripts/manifest.mjs",
         "scripts/zip.mjs",
         "scripts/pack.test.mjs",
-        "scripts/release/changeset.mjs",
         "scripts/release/lib.mjs",
         "scripts/release/registry-entry.mjs",
         "scripts/release/retry.sh",
@@ -343,8 +342,11 @@ for (const kinds of COMBINATIONS) {
       assert.match(fs.readFileSync(path.join(dir, "LICENSE"), "utf8"), /^Copyright \(c\) \d{4} Ada Lovelace$/m);
 
       // The first release changeset exists and is valid.
-      const lib = await import(pathToFileURL(path.join(dir, "scripts/release/lib.mjs")).href);
-      const changeset = lib.parseChangeset(fs.readFileSync(path.join(dir, ".changeset/first-release.md"), "utf8"));
+      const lib = await import("@questkeep/changeset");
+      const first = fs.readdirSync(path.join(dir, ".changeset")).filter((f) => f.endsWith("-first-release.md"));
+      assert.equal(first.length, 1, "one first-release changeset");
+      assert.ok(lib.isChangesetFileName(first[0]), `${first[0]} is named like changeset add names files`);
+      const changeset = lib.parseChangeset(fs.readFileSync(path.join(dir, ".changeset", first[0]), "utf8"));
       assert.equal(changeset.bump, "minor");
       assert.equal(lib.nextVersion("0.0.0", [changeset]), manifest.version);
 

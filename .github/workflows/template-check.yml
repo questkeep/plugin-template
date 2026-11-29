@@ -1,9 +1,9 @@
 name: Template check
 
-# Keeps the template from rotting: for each combination of plugin kinds, runs `npm run init` in a
+# Keeps the template from rotting: for each combination of plugin kinds, runs `pnpm run init` in a
 # copy of the repository and then the generated plugin's own checks (tests, manifest check, pack,
 # and for stores rustfmt, clippy, cargo test and the wasm build). This workflow is deleted by
-# `npm run init`, it only belongs to the template.
+# `pnpm run init`, it only belongs to the template.
 on:
   push:
     branches: [main]
@@ -91,9 +91,13 @@ jobs:
         working-directory: ${{ runner.temp }}/demo
         run: sh ./build.sh
 
+      - name: Install
+        working-directory: ${{ runner.temp }}/demo
+        run: pnpm install --frozen-lockfile
+
       - name: Script tests
         working-directory: ${{ runner.temp }}/demo
-        run: npm test
+        run: pnpm test
 
       - name: Extension syntax check
         if: contains(matrix.kinds, 'extension')
@@ -108,4 +112,6 @@ jobs:
 
       - name: Changeset tooling
         working-directory: ${{ runner.temp }}/demo
-        run: npm run changeset -- status
+        run: |
+          pnpm changeset check
+          pnpm changeset status

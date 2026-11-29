@@ -8,15 +8,15 @@ Guide for humans and coding agents working on the Questkeep plugin {{name}} (`{{
 |---|---|
 <!-- @kind:store -->
 | Format check / clippy / tests | `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` |
-| Build `provider.wasm` (needs `rustup target add wasm32-wasip2`) | `npm run build`, `./build.sh` or `./build.ps1` |
+| Build `provider.wasm` (needs `rustup target add wasm32-wasip2`) | `pnpm build`, `./build.sh` or `./build.ps1` |
 <!-- @end -->
 <!-- @kind:extension -->
 | Syntax check of the extension | `node --check main.js` |
 <!-- @end -->
-| Script tests (release tooling, zip, manifest rules) | `npm test` |
+| Script tests (release tooling, zip, manifest rules) | `pnpm test` |
 | Pack `dist/{{zip}}` (checks `plugin.json`, prints sha256 and size) | `node scripts/pack.mjs` |
-| Add a changeset (every user-visible PR) | `npm run changeset -- add <major\|minor\|patch> "summary"` |
-| Version, pending changesets, next version | `npm run changeset -- status` |
+| Add a changeset (every user-visible PR) | `pnpm changeset add <major\|minor\|patch> "summary"` |
+| Version, pending changesets, next version | `pnpm changeset status` |
 
 CI (`.github/workflows/ci.yml`) and the release build run on `ubuntu-latest`.
 <!-- @kind:store -->
@@ -28,7 +28,7 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
 ## Layout
 
 - `plugin.json`: the manifest. `scripts/manifest.mjs` checks it with the plugin host's rules (the
-  rule list and the Questkeep source files they come from are at its top); `pack` and `npm test` run
+  rule list and the Questkeep source files they come from are at its top); `pack` and `pnpm test` run
   that check. `icon.svg`: the plugin's icon (Settings > Plugins and the registry listing).
 <!-- @kind:store -->
 - `src/lib.rs`: the `Provider` (id, name, scans, metadata). `src/games.rs`: parsing and path rules,

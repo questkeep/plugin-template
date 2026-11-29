@@ -4,7 +4,7 @@
 //   node scripts/init.mjs <id> "<Display Name>" [--kinds store,extension,theme]
 //        [--author "<name>"] [--description "<text>"] [--repo <owner/repo>]
 //        [--yes] [--dry-run] [--keep-init]
-//   npm run init -- <id> "<Display Name>" ...
+//   pnpm run init <id> "<Display Name>" ...
 //
 // Missing values are asked for (readline, with defaults) when the terminal is interactive;
 // `--yes` (or no terminal) takes the defaults instead. What it does:
@@ -343,7 +343,7 @@ export function planInit(root, options) {
   const nextPkg = { ...pkg };
   delete nextPkg[MARKER];
   nextPkg.name = id;
-  nextPkg.description = `Release tooling of the ${name} Questkeep plugin (no dependencies, Node 26).`;
+  nextPkg.description = `Release tooling of the ${name} Questkeep plugin (Node 26).`;
   nextPkg.scripts = { ...pkg.scripts };
   delete nextPkg.scripts.init;
   if (!has("store")) delete nextPkg.scripts.build;
@@ -375,8 +375,17 @@ export function planInit(root, options) {
     writes.set(file, fillPlaceholders(processBlocks(template, kinds), values));
   }
 
-  // The first release: one minor changeset (0.0.0 plus minor is 0.1.0, the version in plugin.json).
-  writes.set(".changeset/first-release.md", `---\nbump: minor\n---\nFirst release of ${name}.\n`);
+  // The first release: one minor changeset (0.0.0 plus minor is 0.1.0, the version in plugin.json),
+  // named like `changeset add` names them (UTC time first, so it sorts first).
+  const stamp = (options.now ?? new Date()).toISOString().replace(/\D/g, "").slice(0, 14);
+  writes.set(`.changeset/${stamp}-first-release.md`, `---\nbump: minor\n---\nFirst release of ${name}.\n`);
+
+  // The files the release writes the version into: Cargo.* only with a store.
+  const versionFiles = [{ path: "plugin.json", type: "json" }];
+  if (has("store")) {
+    versionFiles.push({ path: "Cargo.toml", type: "toml" }, { path: "Cargo.lock", type: "cargo-lock" });
+  }
+  writes.set(".changeset/config.json", `${JSON.stringify({ versionFiles }, null, 2)}\n`);
 
   // The template's own files.
   deletes.push(".github/workflows/template-check.yml");
@@ -543,8 +552,9 @@ export async function main(argv, { root = defaultRoot, out = console.log, input 
   }
   out("");
   out("Next steps:");
-  out("  npm test                              the checks of the release tooling");
-  if (options.kinds.includes("store")) out("  npm run build                         build provider.wasm (rustup target add wasm32-wasip2)");
+  out("  pnpm install                          the release tooling (@questkeep/changeset)");
+  out("  pnpm test                             the checks of the release tooling");
+  if (options.kinds.includes("store")) out("  pnpm build                            build provider.wasm (rustup target add wasm32-wasip2)");
   out("  node scripts/pack.mjs                 the zip in dist/");
   out("  Questkeep > Settings > Plugins > Install from folder... to try it; turn on Reload on change.");
   out("  See README.md and docs/RELEASING.md.");

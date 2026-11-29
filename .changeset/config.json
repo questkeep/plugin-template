@@ -1,0 +1,18 @@
+{
+  "versionFiles": [
+    {
+      "path": "plugin.json",
+      "type": "json"
+    },
+    {
+      "path": "Cargo.toml",
+      "type": "toml",
+      "optional": true
+    },
+    {
+      "path": "Cargo.lock",
+      "type": "cargo-lock",
+      "optional": true
+    }
+  ]
+}
