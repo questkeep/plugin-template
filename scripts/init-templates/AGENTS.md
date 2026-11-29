@@ -48,7 +48,9 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
 <!-- @end -->
 - `registry/meta.json` and `registry/min-app`: the registry listing and the lowest Questkeep
   version that runs the plugin. `scripts/`: `pack.mjs`, `manifest.mjs`, `zip.mjs`, `release/`
-  (changesets, registry entry). `docs/RELEASING.md` describes the release.
+  (registry entry, registry pull request description). `registry/permissions.md` (optional): why
+  the plugin needs its permissions, for the registry pull request. `docs/RELEASING.md` describes
+  the release.
 
 ## Conventions
 

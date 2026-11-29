@@ -240,6 +240,7 @@ for (const kinds of COMBINATIONS) {
         "scripts/pack.test.mjs",
         "scripts/release/lib.mjs",
         "scripts/release/registry-entry.mjs",
+        "scripts/release/registry-pr-body.mjs",
         "scripts/release/retry.sh",
       ]) {
         assert.ok(present(f), `${f} should exist`);
