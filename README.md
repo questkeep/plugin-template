@@ -127,8 +127,8 @@ points somewhere), read-only access to every file (`filesystem`) or to the regis
 the store launcher's program names (`launcher`) and a sign-in window locked to some domains
 (`login`). Declare the minimum. A plugin that reads everything the user can read is reviewed hardest on
 its web hosts, because those are the only way out of the PC. Keep tokens in the SDK's `secrets`
-module (the system keyring), never in `/data`. Details: [PLUGINS.md](https://github.com/questkeep/questkeep/blob/main/docs/PLUGINS.md) and the wiki page
-[Plugin Manifest Reference](https://github.com/questkeep/questkeep/wiki/Plugin-Manifest-Reference).
+module (the system keyring), never in `/data`. Details: [PLUGINS.md](https://github.com/questkeep/questkeep/blob/main/docs/PLUGINS.md) and the manual page
+[Plugin Manifest Reference](https://questkeep.github.io/developer/Plugin-Manifest-Reference).
 
 ## Template maintenance
 
@@ -138,17 +138,17 @@ See `AGENTS.md` for how the template is organised.
 
 ## Learn more
 
-The [Questkeep wiki](https://github.com/questkeep/questkeep/wiki):
-[Plugin Basics](https://github.com/questkeep/questkeep/wiki/Plugin-Basics),
-[Plugin Manifest Reference](https://github.com/questkeep/questkeep/wiki/Plugin-Manifest-Reference),
-[Store Plugin API Reference](https://github.com/questkeep/questkeep/wiki/Store-Plugin-API-Reference),
-[Extension API Reference](https://github.com/questkeep/questkeep/wiki/Extension-API-Reference),
-[Theme Reference](https://github.com/questkeep/questkeep/wiki/Theme-Reference),
-[Publishing Plugins](https://github.com/questkeep/questkeep/wiki/Publishing-Plugins), and the
+The [Questkeep manual](https://questkeep.github.io):
+[Plugin Basics](https://questkeep.github.io/developer/Plugin-Basics),
+[Plugin Manifest Reference](https://questkeep.github.io/developer/Plugin-Manifest-Reference),
+[Store Plugin API Reference](https://questkeep.github.io/developer/Store-Plugin-API-Reference),
+[Extension API Reference](https://questkeep.github.io/developer/Extension-API-Reference),
+[Theme Reference](https://questkeep.github.io/developer/Theme-Reference),
+[Publishing Plugins](https://questkeep.github.io/developer/Publishing-Plugins), and the
 tutorials for a
-[store](https://github.com/questkeep/questkeep/wiki/Tutorial-Store-Plugin),
-[extension](https://github.com/questkeep/questkeep/wiki/Tutorial-Extension-Plugin) and
-[theme](https://github.com/questkeep/questkeep/wiki/Tutorial-Theme-Plugin).
+[store](https://questkeep.github.io/developer/Tutorial-Store-Plugin),
+[extension](https://questkeep.github.io/developer/Tutorial-Extension-Plugin) and
+[theme](https://questkeep.github.io/developer/Tutorial-Theme-Plugin).
 
 ## License
 
