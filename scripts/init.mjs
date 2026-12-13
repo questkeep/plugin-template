@@ -91,7 +91,11 @@ export function summaryFrom(description) {
   if (line.length <= 120) return line;
   const sentence = /^(.{1,118}[.!?])(\s|$)/.exec(line);
   if (sentence) return sentence[1];
-  return `${line.slice(0, 117).trimEnd()}...`;
+  // Cut at the last word that fits, so no word is cut in half; one very long word is cut anyway.
+  const head = line.slice(0, 118);
+  const space = head.lastIndexOf(" ");
+  const cut = space >= 60 ? head.slice(0, space) : line.slice(0, 117);
+  return `${cut.replace(/[\s,;:–—-]+$/, "")}...`;
 }
 
 /** A Rust string literal for text without control characters. */
