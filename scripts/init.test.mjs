@@ -67,6 +67,14 @@ test("names, summaries and Rust literals", () => {
   assert.equal(summaryFrom("A".repeat(300)).length, 120);
   assert.equal(summaryFrom(`First sentence. ${"x ".repeat(100)}`), "First sentence.");
   assert.ok(summaryFrom("word ".repeat(60)).length <= 120);
+  // Cut between words, never inside one (the up-next summary ended in "at a gla...").
+  const upNext =
+    "A play-next list for Questkeep: add games from their menu, order them by drag and drop, and see their status at a glance without opening each game";
+  assert.equal(
+    summaryFrom(upNext),
+    "A play-next list for Questkeep: add games from their menu, order them by drag and drop, and see their status at a...",
+  );
+  assert.ok(summaryFrom(upNext).length <= 120);
   assert.equal(rustString('Say "hi" \\ there'), '"Say \\"hi\\" \\\\ there"');
 });
 

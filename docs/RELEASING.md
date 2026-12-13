@@ -48,8 +48,10 @@ pnpm changeset status                                                 # current 
       and the job summary end with the registry `versions.json` entry.
    3. `release` (not on dry runs) fails if `main` moved during the build, then commits
       `chore(release): vX.Y.Z` (version files and deleted changesets) as `github-actions[bot]`,
-      pushes it and the annotated tag `vX.Y.Z`, and runs `gh release create` with the notes and
-      the zip. Every `git push` and `gh release create/upload` is retried up to 4 times (waits of
+      pushes it and the annotated tag `vX.Y.Z`, attests the zip (build provenance: anyone can
+      check with `gh attestation verify <zip> --repo <owner>/<repo> --signer-workflow
+      questkeep/workflows/.github/workflows/plugin-release.yml` that the shared release workflow
+      built it from this repository), and runs `gh release create` with the notes and the zip. Every `git push` and `gh release create/upload` is retried up to 4 times (waits of
       5, 15 and 30 seconds) and fails loudly after that.
    4. It then tries to open the registry pull request (see below).
 4. Only one release runs at a time.
@@ -61,6 +63,9 @@ The plugin id and name are read from `plugin.json`; the workflows do not name yo
 (`@main`), which runs these steps and fetches its scripts (registry entry, registry pull request
 description, retries) from that repository; fixes to the release reach every plugin from there.
 `scripts/pack.mjs` and the changeset command (`@questkeep/changeset`) stay in this repository.
+The `release` job in `release.yml` must grant `contents: write`, `id-token: write` and
+`attestations: write`: the reusable workflow needs all three, and a run fails before it starts
+when one is missing.
 
 ### If the release fails halfway
 
