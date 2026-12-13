@@ -49,8 +49,9 @@ pnpm changeset status                                                 # current 
    3. `release` (not on dry runs) fails if `main` moved during the build, then commits
       `chore(release): vX.Y.Z` (version files and deleted changesets) as `github-actions[bot]`,
       pushes it and the annotated tag `vX.Y.Z`, attests the zip (build provenance: anyone can
-      check with `gh attestation verify <zip> --repo <owner>/<repo>` that this repository's
-      Release workflow built it), and runs `gh release create` with the notes and the zip. Every `git push` and `gh release create/upload` is retried up to 4 times (waits of
+      check with `gh attestation verify <zip> --repo <owner>/<repo> --signer-workflow
+      questkeep/workflows/.github/workflows/plugin-release.yml` that the shared release workflow
+      built it from this repository), and runs `gh release create` with the notes and the zip. Every `git push` and `gh release create/upload` is retried up to 4 times (waits of
       5, 15 and 30 seconds) and fails loudly after that.
    4. It then tries to open the registry pull request (see below).
 4. Only one release runs at a time.
